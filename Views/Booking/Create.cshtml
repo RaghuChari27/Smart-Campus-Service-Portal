@@ -1,0 +1,10 @@
+@model CampusFacilityBooking.Models.Booking
+@{ ViewBag.Title = "New Booking"; }
+<div class="topline"><div><span class="eyebrow">STUDENT SERVICES</span><h1>New Facility Booking</h1><p>Fill in the details below.</p></div><a class="back" href="@Url.Action("Index")">← Back</a></div>
+<div class="form-card">@using (Html.BeginForm()) { @Html.AntiForgeryToken() @Html.ValidationSummary(true, "", new { @class="validation" })
+ <div class="field"><label>Student name</label>@Html.TextBoxFor(m=>m.StudentName,new { placeholder="Enter student name", @class="form-control" })@Html.ValidationMessageFor(m=>m.StudentName)</div>
+ <div class="field"><label>Department</label>@Html.DropDownListFor(m=>m.Department,new SelectList(new[]{"Computer Engineering","Information Technology","Mechanical Engineering","Civil Engineering"}),"Select department",new {@class="form-control"})</div>
+ <div class="field"><label>Facility</label>@Html.DropDownListFor(m=>m.Facility,new SelectList(new[]{"Library","Computer Lab","Seminar Hall","Sports Ground"}),"Choose a facility",new {@class="form-control"})</div>
+ <div class="two"><div class="field"><label>Booking date</label>@Html.TextBoxFor(m=>m.BookingDate,"{0:yyyy-MM-dd}",new { type="date", @class="form-control" })</div><div class="field"><label>Time slot</label>@Html.DropDownListFor(m=>m.TimeSlot,new SelectList(new[]{"09:00 AM - 10:00 AM","10:00 AM - 11:00 AM","11:00 AM - 12:00 PM","02:00 PM - 03:00 PM"}),"Select time",new {@class="form-control"})</div></div>
+ <button class="btn-main" type="submit">Submit Booking</button>
+}</div>

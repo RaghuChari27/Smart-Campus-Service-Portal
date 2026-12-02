@@ -1,0 +1,11 @@
+@model IEnumerable<CampusFacilityBooking.Models.Booking>
+@{ ViewBag.Title = "Facility Bookings"; }
+<div class="topline"><div><span class="eyebrow">STUDENT SERVICES</span><h1>Campus Facility Booking</h1><p>Book a place for your next campus activity.</p></div><a class="btn-main" href="@Url.Action("Create")">+ New Booking</a></div>
+@if (TempData["Message"] != null) { <div class="notice">@TempData["Message"]</div> }
+@if (ViewBag.DbMessage != null) { <div class="notice">@ViewBag.DbMessage</div> }
+<div class="welcome"><div><small>WELCOME BACK</small><h2>Kiran &amp; Rahul</h2><p>Here are the latest facility bookings.</p></div><div class="welcome-icon">🏫</div></div>
+<h3 class="section-title">Recent bookings</h3>
+<div class="table-wrap"><table><thead><tr><th>Student</th><th>Facility</th><th>Date</th><th>Time</th><th>Status</th></tr></thead><tbody>
+@foreach (var b in Model) { <tr><td><b>@b.StudentName</b><small>@b.Department</small></td><td>@b.Facility</td><td>@b.BookingDate.ToString("dd MMM yyyy")</td><td>@b.TimeSlot</td><td><span class="status">@b.Status</span></td></tr> }
+@if (!Model.Any()) { <tr><td colspan="5" class="empty">No bookings yet. Click “New Booking” to add one.</td></tr> }
+</tbody></table></div>
